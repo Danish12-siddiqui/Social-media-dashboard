@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SocialDash - Lightning Fast Social Media Dashboard</title>
+    <meta name="description" content="Ultra-fast, lightweight social media dashboard for all devices">
+    <link rel="preload" href="style.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+    <noscript><link rel="stylesheet" href="style.css"></noscript>
+</head>
+<body>
+    <!-- Hero Landing Section -->
+    <header class="hero" id="hero">
+        <div class="container">
+            <nav class="nav">
+                <div class="logo">⚡ SocialDash</div>
+                <button class="menu-btn" id="menuBtn" aria-label="Menu">☰</button>
+                <div class="nav-menu" id="navMenu">
+                    <a href="#hero">Home</a>
+                    <a href="#dashboard">Dashboard</a>
+                    <a href="#features">Features</a>
+                    <button class="btn-primary" id="getStartedBtn">Get Started</button>
+                </div>
+            </nav>
+
+            <div class="hero-content">
+                <h1>Lightning Fast Social Media Management</h1>
+                <p>Manage all your social accounts in one place. Built for speed, designed for everyone.</p>
+                <div class="hero-buttons">
+                    <button class="btn-primary" id="startBtn">Start Dashboard</button>
+                    <button class="btn-secondary">Learn More</button>
+                </div>
+
+                <div class="hero-stats">
+                    <div class="stat">
+                        <strong>10K+</strong>
+                        <span>Active Users</span>
+                    </div>
+                    <div class="stat">
+                        <strong>99.9%</strong>
+                        <span>Uptime</span>
+                    </div>
+                    <div class="stat">
+                        <strong>5⭐</strong>
+                        <span>Rating</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Dashboard Section -->
+    <main class="dashboard" id="dashboard" style="display: none;">
+        <div class="container">
+            <!-- Quick Stats Bar -->
+            <section class="stats-bar">
+                <div class="stat-item">
+                    <span class="stat-icon">👍</span>
+                    <div class="stat-info">
+                        <strong id="likes">12.5K</strong>
+                        <small>Likes</small>
+                    </div>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-icon">👥</span>
+                    <div class="stat-info">
+                        <strong id="followers">8.2K</strong>
+                        <small>Followers</small>
+                    </div>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-icon">📝</span>
+                    <div class="stat-info">
+                        <strong id="posts">156</strong>
+                        <small>Posts</small>
+                    </div>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-icon">💬</span>
+                    <div class="stat-info">
+                        <strong id="comments">2.1K</strong>
+                        <small>Comments</small>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Main Dashboard Grid -->
+            <section class="dash-grid">
+                <!-- Quick Actions -->
+                <div class="card actions-card">
+                    <h3>Quick Actions</h3>
+                    <div class="actions">
+                        <button class="action-btn" data-action="create">
+                            <span>✍️</span>
+                            Create Post
+                        </button>
+                        <button class="action-btn" data-action="schedule">
+                            <span>📅</span>
+                            Schedule
+                        </button>
+                        <button class="action-btn" data-action="analytics">
+                            <span>📊</span>
+                            Analytics
+                        </button>
+                        <button class="action-btn" data-action="settings">
+                            <span>⚙️</span>
+                            Settings
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Recent Activity -->
+                <div class="card activity-card">
+                    <h3>Recent Activity</h3>
+                    <div class="activity-list" id="activityList">
+                        <div class="activity-item">
+                            <span class="platform fb">📘</span>
+                            <div class="activity-content">
+                                <strong>Product Launch Post</strong>
+                                <small>2 hours ago • 245 likes</small>
+                            </div>
+                        </div>
+                        <div class="activity-item">
+                            <span class="platform tw">🐦</span>
+                            <div class="activity-content">
+                                <strong>Daily Motivation Tweet</strong>
+                                <small>4 hours ago • 89 retweets</small>
+                            </div>
+                        </div>
+                        <div class="activity-item">
+                            <span class="platform ig">📷</span>
+                            <div class="activity-content">
+                                <strong>Behind the Scenes Story</strong>
+                                <small>6 hours ago • 456 views</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Performance Chart Placeholder -->
+                <div class="card chart-card">
+                    <h3>This Week's Performance</h3>
+                    <div class="simple-chart">
+                        <div class="chart-bars">
+                            <div class="bar" style="height: 60%">Mon</div>
+                            <div class="bar" style="height: 80%">Tue</div>
+                            <div class="bar" style="height: 45%">Wed</div>
+                            <div class="bar" style="height: 90%">Thu</div>
+                            <div class="bar" style="height: 75%">Fri</div>
+                            <div class="bar" style="height: 95%">Sat</div>
+                            <div class="bar" style="height: 70%">Sun</div>
+                        </div>
+                        <p class="chart-summary">📈 +15% increase from last week</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Back to Landing Button -->
+            <button class="btn-secondary" id="backBtn" style="margin-top: 2rem;">← Back to Home</button>
+        </div>
+    </main>
+
+    <!-- Features Section (Hidden by default) -->
+    <section class="features" id="features" style="display: none;">
+        <div class="container">
+            <h2>Why Choose SocialDash?</h2>
+            <div class="features-grid">
+                <div class="feature">
+                    <div class="feature-icon">⚡</div>
+                    <h4>Lightning Fast</h4>
+                    <p>Optimized for speed on any device</p>
+                </div>
+                <div class="feature">
+                    <div class="feature-icon">📱</div>
+                    <h4>Fully Responsive</h4>
+                    <p>Perfect on mobile, tablet, and desktop</p>
+                </div>
+                <div class="feature">
+                    <div class="feature-icon">🔒</div>
+                    <h4>Secure & Private</h4>
+                    <p>Your data is always protected</p>
+                </div>
+                <div class="feature">
+                    <div class="feature-icon">🎯</div>
+                    <h4>Smart Analytics</h4>
+                    <p>Get insights that matter</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Loading Indicator -->
+    <div class="loading" id="loading" style="display: none;">
+        <div class="spinner-container">
+            <div class="spinner"></div>
+            <div class="loading-text">Loading...</div>
+            <div class="loading-progress">
+                <div class="progress-bar" id="progressBar"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Page Transition Overlay -->
+    <div class="page-transition" id="pageTransition"></div>
+
+    <!-- Schedule Modal -->
+    <div class="modal" id="scheduleModal" style="display: none;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>📅 Schedule Posts</h3>
+                <button class="close-btn" id="closeScheduleModal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="schedule-calendar">
+                    <h4>Upcoming Posts</h4>
+                    <div class="scheduled-posts">
+                        <div class="scheduled-item">
+                            <div class="schedule-time">Today 3:00 PM</div>
+                            <div class="schedule-content">📘 Product update post</div>
+                        </div>
+                        <div class="scheduled-item">
+                            <div class="schedule-time">Tomorrow 10:00 AM</div>
+                            <div class="schedule-content">🐦 Weekly motivation tweet</div>
+                        </div>
+                        <div class="scheduled-item">
+                            <div class="schedule-time">Friday 2:00 PM</div>
+                            <div class="schedule-content">📷 Behind the scenes story</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Analytics Modal -->
+    <div class="modal" id="analyticsModal" style="display: none;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>📊 Analytics Dashboard</h3>
+                <button class="close-btn" id="closeAnalyticsModal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="analytics-grid">
+                    <div class="analytics-card">
+                        <h4>Engagement Rate</h4>
+                        <div class="big-number">8.2%</div>
+                        <div class="trend positive">↗ +2.1%</div>
+                    </div>
+                    <div class="analytics-card">
+                        <h4>Reach</h4>
+                        <div class="big-number">15.4K</div>
+                        <div class="trend positive">↗ +12%</div>
+                    </div>
+                    <div class="analytics-card">
+                        <h4>Best Time</h4>
+                        <div class="big-number">3PM</div>
+                        <div class="trend neutral">Most active</div>
+                    </div>
+                </div>
+                <div class="analytics-chart">
+                    <h4>Weekly Performance</h4>
+                    <div class="chart-bars">
+                        <div class="bar" style="height: 70%">Mon</div>
+                        <div class="bar" style="height: 85%">Tue</div>
+                        <div class="bar" style="height: 60%">Wed</div>
+                        <div class="bar" style="height: 95%">Thu</div>
+                        <div class="bar" style="height: 80%">Fri</div>
+                        <div class="bar" style="height: 45%">Sat</div>
+                        <div class="bar" style="height: 65%">Sun</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Settings Modal -->
+    <div class="modal" id="settingsModal" style="display: none;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>⚙️ Settings</h3>
+                <button class="close-btn" id="closeSettingsModal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="settings-section">
+                    <h4>Account Settings</h4>
+                    <div class="setting-item">
+                        <label>Dark Mode</label>
+                        <input type="checkbox" id="darkMode">
+                    </div>
+                    <div class="setting-item">
+                        <label>Notifications</label>
+                        <input type="checkbox" id="notifications" checked>
+                    </div>
+                    <div class="setting-item">
+                        <label>Auto-post</label>
+                        <input type="checkbox" id="autoPost">
+                    </div>
+                </div>
+                <div class="settings-section">
+                    <h4>Connected Accounts</h4>
+                    <div class="account-list">
+                        <div class="account-item">📘 Facebook - Connected</div>
+                        <div class="account-item">🐦 Twitter - Connected</div>
+                        <div class="account-item">📷 Instagram - Disconnected</div>
+                        <div class="account-item">💼 LinkedIn - Connected</div>
+                    </div>
+                </div>
+                <button class="btn-primary" id="saveSettings">Save Changes</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Create Post Modal -->
+    <div class="modal" id="createPostModal" style="display: none;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Create New Post</h3>
+                <button class="close-btn" id="closeModal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label>Platform</label>
+                    <select id="platform">
+                        <option value="facebook">📘 Facebook</option>
+                        <option value="twitter">🐦 Twitter</option>
+                        <option value="instagram">📷 Instagram</option>
+                        <option value="linkedin">💼 LinkedIn</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Post Content</label>
+                    <textarea id="postContent" placeholder="What's on your mind?"></textarea>
+                </div>
+                <div class="form-group">
+                    <label>Schedule (Optional)</label>
+                    <input type="datetime-local" id="scheduleTime">
+                </div>
+                <div class="modal-actions">
+                    <button class="btn-secondary" id="saveDraft">Save Draft</button>
+                    <button class="btn-primary" id="publishPost">Publish Now</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Floating Action Button -->
+    <div class="fab" id="fab" title="Quick Actions (Press Q)">
+        <span class="fab-icon">⚡</span>
+        <div class="fab-menu" id="fabMenu">
+            <button class="fab-item" data-action="create" title="Create Post (Ctrl+N)">✍️</button>
+            <button class="fab-item" data-action="schedule" title="Schedule (Ctrl+S)">📅</button>
+            <button class="fab-item" data-action="analytics" title="Analytics (Ctrl+A)">📊</button>
+            <button class="fab-item" data-action="settings" title="Settings (Ctrl+,)">⚙️</button>
+        </div>
+    </div>
+
+    <!-- Search Modal -->
+    <div class="modal" id="searchModal" style="display: none;">
+        <div class="modal-content search-modal">
+            <div class="search-header">
+                <input type="text" id="searchInput" placeholder="Search posts, analytics, settings... (Ctrl+K)" autofocus>
+                <button class="close-btn" id="closeSearchModal">&times;</button>
+            </div>
+            <div class="search-results" id="searchResults">
+                <div class="search-category">
+                    <h4>Quick Actions</h4>
+                    <div class="search-item" data-action="create">✍️ Create New Post</div>
+                    <div class="search-item" data-action="schedule">📅 View Schedule</div>
+                    <div class="search-item" data-action="analytics">📊 Analytics Dashboard</div>
+                    <div class="search-item" data-action="settings">⚙️ Settings</div>
+                </div>
+                <div class="search-category">
+                    <h4>Recent Posts</h4>
+                    <div class="search-item">📘 Product Launch Announcement</div>
+                    <div class="search-item">🐦 Daily Motivation Tweet</div>
+                    <div class="search-item">📷 Behind the Scenes Story</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Keyboard Shortcuts Help -->
+    <div class="modal" id="shortcutsModal" style="display: none;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>⌨️ Keyboard Shortcuts</h3>
+                <button class="close-btn" id="closeShortcutsModal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="shortcuts-grid">
+                    <div class="shortcut-item">
+                        <kbd>Ctrl</kbd> + <kbd>N</kbd>
+                        <span>Create new post</span>
+                    </div>
+                    <div class="shortcut-item">
+                        <kbd>Ctrl</kbd> + <kbd>K</kbd>
+                        <span>Search</span>
+                    </div>
+                    <div class="shortcut-item">
+                        <kbd>Ctrl</kbd> + <kbd>S</kbd>
+                        <span>Schedule posts</span>
+                    </div>
+                    <div class="shortcut-item">
+                        <kbd>Ctrl</kbd> + <kbd>A</kbd>
+                        <span>Analytics</span>
+                    </div>
+                    <div class="shortcut-item">
+                        <kbd>Ctrl</kbd> + <kbd>,</kbd>
+                        <span>Settings</span>
+                    </div>
+                    <div class="shortcut-item">
+                        <kbd>Q</kbd>
+                        <span>Quick actions menu</span>
+                    </div>
+                    <div class="shortcut-item">
+                        <kbd>H</kbd>
+                        <span>Go to home</span>
+                    </div>
+                    <div class="shortcut-item">
+                        <kbd>D</kbd>
+                        <span>Go to dashboard</span>
+                    </div>
+                    <div class="shortcut-item">
+                        <kbd>Esc</kbd>
+                        <span>Close modal/menu</span>
+                    </div>
+                    <div class="shortcut-item">
+                        <kbd>?</kbd>
+                        <span>Show this help</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Tooltips -->
+    <div class="tooltip" id="tooltip" style="display: none;"></div>
+
+    <!-- Notification Container -->
+    <div class="notifications" id="notifications"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
